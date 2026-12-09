@@ -22,7 +22,9 @@ def unicode_std_stream(stream="stdout"):
 
         unicode_std_stream().write(u'ł@e¶ŧ←')
     """
-    assert stream in ("stdout", "stderr")
+    if stream not in ("stdout", "stderr"):
+        msg = "stream must be 'stdout' or 'stderr'"
+        raise ValueError(msg)
     stream = getattr(sys, stream)
 
     try:

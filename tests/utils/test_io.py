@@ -7,6 +7,8 @@ import io as stdlib_io
 import sys
 from io import StringIO
 
+import pytest
+
 from nbconvert.utils.io import unicode_std_stream
 
 
@@ -38,3 +40,9 @@ def test_UnicodeStdStream_nowrap():
         assert not sys.stdout.closed
     finally:
         sys.stdout = orig_stdout
+
+
+@pytest.mark.parametrize("stream", ["stdin", "unknown"])
+def test_unicode_std_stream_rejects_invalid_names(stream):
+    with pytest.raises(ValueError, match="stdout.*stderr"):
+        unicode_std_stream(stream)
